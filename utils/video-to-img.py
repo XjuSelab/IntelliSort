@@ -1,26 +1,19 @@
-import cv2
+from __future__ import annotations
 
-def extract_frames(video_path, frame_interval, output_dir):
-    # 读取视频文件
-    video = cv2.VideoCapture(video_path)
+import sys
+from pathlib import Path
 
-    # 初始化帧计数器
-    frame_count = 0
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+SRC_DIR = PROJECT_ROOT / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
 
-    while True:
-        # 读取下一帧
-        ret, frame = video.read()
+from intellisort.tools.video_to_images import extract_frames
 
-        # 如果读取成功，保存帧到指定目录
-        if ret:
-            if frame_count % frame_interval == 0:
-                cv2.imwrite(f'{output_dir}/frame_{frame_count}.jpg', frame)
-            frame_count += 1
-        else:
-            break
 
-    # 释放视频文件
-    video.release()
+def main() -> None:
+    extract_frames(PROJECT_ROOT / "output1.mp4", 20, PROJECT_ROOT / "output_dir2")
 
-# 使用示例
-extract_frames('output1.mp4', 20, 'output_dir2')
+
+if __name__ == "__main__":
+    main()
